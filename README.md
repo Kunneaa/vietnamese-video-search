@@ -1,6 +1,8 @@
-# AI Video Search
+# Vietnamese Video Search
 
 AI Video Search is a multimodal video retrieval project focused on Vietnamese media archives. The repository combines a FastAPI backend, a Vite/React frontend, FAISS-based retrieval, BLIP captioning, optional OpenAI-powered query expansion and RAG, plus a collection of scripts for indexing and frame-level search.
+
+[Quick start](#retrieval-scripts) · [Search API](backend/app/api/search.py) · [Client](frontend/src/SimpleApp.tsx) · [Text normalization](shared/utils/vn_text.py)
 
 ## What This Repository Contains
 
@@ -12,7 +14,7 @@ AI Video Search is a multimodal video retrieval project focused on Vietnamese me
 
 ## Current Runtime Shape
 
-The current frontend entry point is [`frontend/src/main.tsx`](/Users/kunne/Kunne/Project/Video Search AI Agent/frontend/src/main.tsx), which mounts [`SimpleApp.tsx`](/Users/kunne/Kunne/Project/Video Search AI Agent/frontend/src/SimpleApp.tsx).
+The current frontend entry point is [`frontend/src/main.tsx`](frontend/src/main.tsx), which mounts [`SimpleApp.tsx`](frontend/src/SimpleApp.tsx).
 
 That means the most direct working UI flow today is:
 
@@ -20,7 +22,7 @@ That means the most direct working UI flow today is:
 - RAG answering via `POST /api/v1/search/rag/generate`
 - CSV export via `POST /api/v1/search/frames-cli/export-csv`
 
-The richer routed UI under [`frontend/src/App.tsx`](/Users/kunne/Kunne/Project/Video Search AI Agent/frontend/src/App.tsx) is still present in the codebase, but it is not the default app entry at the moment.
+The richer routed UI under [`frontend/src/App.tsx`](frontend/src/App.tsx) is still present in the codebase, but it is not the default app entry at the moment.
 
 ## Repository Structure
 
@@ -38,31 +40,31 @@ Video Search AI Agent/
 
 ### Backend
 
-- [`backend/app/main.py`](/Users/kunne/Kunne/Project/Video Search AI Agent/backend/app/main.py): FastAPI entry point and router registration
-- [`backend/app/api/search.py`](/Users/kunne/Kunne/Project/Video Search AI Agent/backend/app/api/search.py): Active retrieval, RAG, and CSV export endpoints
-- [`backend/app/services/llm_service.py`](/Users/kunne/Kunne/Project/Video Search AI Agent/backend/app/services/llm_service.py): Query parsing, OCR correction, and answer generation with optional OpenAI usage
-- [`backend/app/services/rag_service.py`](/Users/kunne/Kunne/Project/Video Search AI Agent/backend/app/services/rag_service.py): Frame captioning, metadata loading, context building, and RAG orchestration
-- [`backend/app/services/blip_service.py`](/Users/kunne/Kunne/Project/Video Search AI Agent/backend/app/services/blip_service.py): BLIP-based image caption generation
-- [`backend/app/services/scene_segmentation.py`](/Users/kunne/Kunne/Project/Video Search AI Agent/backend/app/services/scene_segmentation.py): Scene segmentation and frame extraction helpers
-- [`backend/app/db/vector_db.py`](/Users/kunne/Kunne/Project/Video Search AI Agent/backend/app/db/vector_db.py): FAISS/vector index access
-- [`backend/scripts/search_text_frame.py`](/Users/kunne/Kunne/Project/Video Search AI Agent/backend/scripts/search_text_frame.py): CLI search utility for frame retrieval
-- [`backend/embedding_model_2.py`](/Users/kunne/Kunne/Project/Video Search AI Agent/backend/embedding_model_2.py): Embedding generation workflow
+- [`backend/app/main.py`](backend/app/main.py): FastAPI entry point and router registration
+- [`backend/app/api/search.py`](backend/app/api/search.py): Active retrieval, RAG, and CSV export endpoints
+- [`backend/app/services/llm_service.py`](backend/app/services/llm_service.py): Query parsing, OCR correction, and answer generation with optional OpenAI usage
+- [`backend/app/services/rag_service.py`](backend/app/services/rag_service.py): Frame captioning, metadata loading, context building, and RAG orchestration
+- [`backend/app/services/blip_service.py`](backend/app/services/blip_service.py): BLIP-based image caption generation
+- [`backend/app/services/scene_segmentation.py`](backend/app/services/scene_segmentation.py): Scene segmentation and frame extraction helpers
+- [`backend/app/db/vector_db.py`](backend/app/db/vector_db.py): FAISS/vector index access
+- [`backend/scripts/search_text_frame.py`](backend/scripts/search_text_frame.py): CLI search utility for frame retrieval
+- [`backend/embedding_model_2.py`](backend/embedding_model_2.py): Embedding generation workflow
 
 ### Frontend
 
-- [`frontend/src/SimpleApp.tsx`](/Users/kunne/Kunne/Project/Video Search AI Agent/frontend/src/SimpleApp.tsx): Current mounted demo UI
-- [`frontend/src/pages/Home.tsx`](/Users/kunne/Kunne/Project/Video Search AI Agent/frontend/src/pages/Home.tsx): Richer landing page UI
-- [`frontend/src/pages/SearchResults.tsx`](/Users/kunne/Kunne/Project/Video Search AI Agent/frontend/src/pages/SearchResults.tsx): Search results page
-- [`frontend/src/components/SearchBar.tsx`](/Users/kunne/Kunne/Project/Video Search AI Agent/frontend/src/components/SearchBar.tsx): Shared search input for text, image, and audio modes
-- [`frontend/src/components/VideoPlayer.tsx`](/Users/kunne/Kunne/Project/Video Search AI Agent/frontend/src/components/VideoPlayer.tsx): Scene preview modal and playback controls
-- [`frontend/src/api/searchApi.ts`](/Users/kunne/Kunne/Project/Video Search AI Agent/frontend/src/api/searchApi.ts): API client functions
+- [`frontend/src/SimpleApp.tsx`](frontend/src/SimpleApp.tsx): Current mounted demo UI
+- [`frontend/src/pages/Home.tsx`](frontend/src/pages/Home.tsx): Richer landing page UI
+- [`frontend/src/pages/SearchResults.tsx`](frontend/src/pages/SearchResults.tsx): Search results page
+- [`frontend/src/components/SearchBar.tsx`](frontend/src/components/SearchBar.tsx): Shared search input for text, image, and audio modes
+- [`frontend/src/components/VideoPlayer.tsx`](frontend/src/components/VideoPlayer.tsx): Scene preview modal and playback controls
+- [`frontend/src/api/searchApi.ts`](frontend/src/api/searchApi.ts): API client functions
 
 ### Shared
 
-- [`shared/schemas/search_request.py`](/Users/kunne/Kunne/Project/Video Search AI Agent/shared/schemas/search_request.py): Search request schema
-- [`shared/schemas/search_response.py`](/Users/kunne/Kunne/Project/Video Search AI Agent/shared/schemas/search_response.py): Search response schema
-- [`shared/utils/timecode.py`](/Users/kunne/Kunne/Project/Video Search AI Agent/shared/utils/timecode.py): Timecode helpers
-- [`shared/utils/vn_text.py`](/Users/kunne/Kunne/Project/Video Search AI Agent/shared/utils/vn_text.py): Shared Vietnamese text utility placeholder
+- [`shared/schemas/search_request.py`](shared/schemas/search_request.py): Search request schema
+- [`shared/schemas/search_response.py`](shared/schemas/search_response.py): Search response schema
+- [`shared/utils/timecode.py`](shared/utils/timecode.py): Timecode helpers
+- [`shared/utils/vn_text.py`](shared/utils/vn_text.py): Shared Vietnamese text utility placeholder
 
 ## High-Level Pipeline
 
