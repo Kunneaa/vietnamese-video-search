@@ -12,7 +12,6 @@ import {
   Sparkles,
   Loader2,
   Volume2,
-  VolumeX
 } from 'lucide-react';
 import { SearchQuery, SearchType } from '@/types';
 import { useSearchStore } from '@/store';

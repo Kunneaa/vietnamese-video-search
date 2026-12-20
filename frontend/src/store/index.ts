@@ -3,9 +3,7 @@ import { persist, devtools } from 'zustand/middleware';
 import { 
   SearchResult, 
   Scene, 
-  SearchQuery, 
   SearchFilters, 
-  UIState, 
   SearchHistoryItem, 
   FilterOptions, 
   SystemStats,

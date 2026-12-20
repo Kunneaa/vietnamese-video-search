@@ -12,15 +12,11 @@ import {
   ChevronDown,
   ChevronUp,
   Sliders,
-  RefreshCw,
   Check,
-  Plus,
-  Minus
 } from 'lucide-react';
 import { SearchFilters, FilterOptions } from '@/types';
 import { useSearchStore } from '@/store';
 import { format } from 'date-fns';
-import { vi } from 'date-fns/locale';
 
 interface FiltersProps {
   filters: SearchFilters;
@@ -41,7 +37,6 @@ export const Filters: React.FC<FiltersProps> = ({
 }) => {
   const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['objects', 'locations']));
   const [searchTerms, setSearchTerms] = useState<Record<string, string>>({});
-  const [selectedRanges, setSelectedRanges] = useState<Record<string, [number, number]>>({});
 
   const setActiveFilters = useSearchStore(state => state.setActiveFilters);
 

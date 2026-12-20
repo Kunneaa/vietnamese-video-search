@@ -56,7 +56,12 @@ app.mount("/static", StaticFiles(directory="data"), name="static")
 # Include routers
 app.include_router(search.router, prefix="/api/v1/search", tags=["search"])
 #app.include_router(ingest.router, prefix="/api/v1/ingest", tags=["ingest"])
-#app.include_router(health.router, prefix="/api/v1/health", tags=["health"])
+
+
+@app.get("/api/v1/health")
+def health():
+    """Process liveness. Index readiness is checked by the search service separately."""
+    return {"status": "alive", "version": settings.VERSION}
 
 
 @app.get("/")
@@ -78,7 +83,6 @@ def api_info():
         "description": "Multi-modal Vietnamese video search system",
         "endpoints": {
             "search": "/api/v1/search",
-            "ingest": "/api/v1/ingest",
             "health": "/api/v1/health"
         }
     }

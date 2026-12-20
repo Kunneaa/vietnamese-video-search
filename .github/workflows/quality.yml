@@ -1,0 +1,20 @@
+name: Quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --prefix frontend
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --no-project -p3.12 --with pytest-cov python -m pytest tests -q --cov=shared --cov-fail-under=80
+      - run: npm --prefix frontend run build

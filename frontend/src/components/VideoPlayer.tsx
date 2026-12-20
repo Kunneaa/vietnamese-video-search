@@ -10,19 +10,15 @@ import {
   Maximize2, 
   Minimize2,
   Settings,
-  Download,
   Share2,
   X,
   Clock,
   Tag,
   MapPin,
   Star,
-  Eye,
   Copy,
-  ExternalLink
 } from 'lucide-react';
 import { Scene } from '@/types';
-import { useSearchStore } from '@/store';
 import { formatTime } from '@/utils/timeFormatter';
 import { highlightVietnameseText } from '@/utils/vnTextHighlight';
 
@@ -38,7 +34,6 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   scene,
   autoPlay = true,
   onClose,
-  onSceneChange,
   showFullscreen = false
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -56,7 +51,6 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const controlsTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
-  const setSelectedScene = useSearchStore(state => state.setSelectedScene);
 
   // Initialize video
   useEffect(() => {

@@ -3,26 +3,22 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Grid, 
   List, 
-  Filter, 
   SortAsc, 
   SortDesc,
   Clock,
   Star,
-  Eye,
   ArrowLeft,
   RefreshCw,
   AlertCircle,
   CheckCircle,
   Info,
   X,
-  ChevronDown,
-  ChevronUp
 } from 'lucide-react';
 import { SearchBar } from '@/components/SearchBar';
 import { ScenePreview } from '@/components/ScenePreview';
 import { VideoPlayer } from '@/components/VideoPlayer';
 import { Filters } from '@/components/Filters';
-import { SearchQuery, SearchResult, Scene, FilterOptions } from '@/types';
+import { SearchQuery, Scene, FilterOptions } from '@/types';
 import { useSearchStore, useUIStore } from '@/store';
 import { performSearchWithCache, getFilterOptions } from '@/api/searchApi';
 
@@ -37,7 +33,6 @@ export const SearchResults: React.FC = () => {
   const [showVideoPlayer, setShowVideoPlayer] = useState(false);
   const [localSortBy, setLocalSortBy] = useState<'relevance' | 'time' | 'quality'>('relevance');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
-  const [localIsLoading, setLocalIsLoading] = useState(false);
 
   const searchResults = useSearchStore(state => state.searchResults);
   const currentQuery = useSearchStore(state => state.currentQuery);
@@ -49,7 +44,6 @@ export const SearchResults: React.FC = () => {
   const error = useSearchStore(state => state.error);
   
   const setViewMode = useSearchStore(state => state.setViewMode);
-  const setSortBy = useSearchStore(state => state.setSortBy);
   const setActiveFilters = useSearchStore(state => state.setActiveFilters);
   const setSelectedScene = useSearchStore(state => state.setSelectedScene);
   const setSearchResults = useSearchStore(state => state.setSearchResults);
@@ -73,7 +67,6 @@ export const SearchResults: React.FC = () => {
 
   // Handle search
   const handleSearch = async (searchQuery: SearchQuery) => {
-    setLocalIsLoading(true);
     setLoading(true);
     setError(null);
 
@@ -94,7 +87,6 @@ export const SearchResults: React.FC = () => {
         message: errorMessage
       });
     } finally {
-      setLocalIsLoading(false);
       setLoading(false);
     }
   };

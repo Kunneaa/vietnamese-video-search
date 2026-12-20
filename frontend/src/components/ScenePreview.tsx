@@ -33,9 +33,7 @@ export const ScenePreview: React.FC<ScenePreviewProps> = ({
   highlightTerms = [],
   index
 }) => {
-  const [isHovered, setIsHovered] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
-  const [showFullDescription, setShowFullDescription] = useState(false);
   
   const setSelectedScene = useSearchStore(state => state.setSelectedScene);
 
@@ -103,8 +101,6 @@ export const ScenePreview: React.FC<ScenePreviewProps> = ({
         initial="hidden"
         animate="visible"
         whileHover="hover"
-        onHoverStart={() => setIsHovered(true)}
-        onHoverEnd={() => setIsHovered(false)}
         onClick={handleClick}
         className="bg-white rounded-xl border border-gray-200 hover:border-primary-300 hover:shadow-lg transition-all cursor-pointer overflow-hidden"
       >
@@ -225,8 +221,6 @@ export const ScenePreview: React.FC<ScenePreviewProps> = ({
       initial="hidden"
       animate="visible"
       whileHover="hover"
-      onHoverStart={() => setIsHovered(true)}
-      onHoverEnd={() => setIsHovered(false)}
       onClick={handleClick}
       className="bg-white rounded-xl border border-gray-200 hover:border-primary-300 hover:shadow-lg transition-all cursor-pointer overflow-hidden group"
     >

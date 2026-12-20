@@ -1,0 +1,12 @@
+standard = "2.0"
+project = "vietnamese-video-search"
+profile = "Data Science & AI"
+domain = "ml"
+vault = "~/Kunne/Portfolio/_review/vietnamese-video-search"
+coverage_floor = 80
+private_paths = ["backend/data", "uploads", "media"]
+deny_paths = [".env", "**/*.pem", "**/*.key", "**/config.env"]
+gate = [
+  "uv run --no-project -p3.12 --with pytest-cov python -m pytest tests -q --cov=shared --cov-fail-under=80",
+  "npm --prefix frontend run build"
+]

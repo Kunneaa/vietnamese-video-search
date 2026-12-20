@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  Bell, 
   Settings, 
   Sun, 
   Moon, 
@@ -16,8 +15,7 @@ import {
 import { Home } from '@/pages/Home';
 import { SearchResults } from '@/pages/SearchResults';
 import { FramesCliDemo } from '@/pages/FramesCliDemo';
-import { useSearchStore, useUIStore, useSystemStore } from '@/store';
-import { checkHealth } from '@/api/searchApi';
+import { useSearchStore, useUIStore } from '@/store';
 
 // Notification Component
 const Notification: React.FC<{
@@ -180,6 +178,7 @@ const Header: React.FC = () => {
 
 // Sidebar Component
 const Sidebar: React.FC = () => {
+  const language = useUIStore(state => state.language);
   const sidebarOpen = useUIStore(state => state.sidebarOpen);
   const setSidebarOpen = useUIStore(state => state.setSidebarOpen);
   const clearHistory = useSearchStore(state => state.clearHistory);

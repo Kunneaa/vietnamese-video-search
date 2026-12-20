@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
   Search, 
   Image, 
   Mic, 
-  Sparkles, 
   TrendingUp, 
   Clock, 
   Star,
@@ -15,36 +14,20 @@ import {
   Globe
 } from 'lucide-react';
 import { SearchBar } from '@/components/SearchBar';
-import { SearchQuery, SearchResult, SystemStats } from '@/types';
-import { useSearchStore, useSystemStore, useUIStore } from '@/store';
-import { performSearchWithCache, getSystemStats } from '@/api/searchApi';
+import { SearchQuery } from '@/types';
+import { useSearchStore, useUIStore, useSystemStore } from '@/store';
+import { performSearchWithCache } from '@/api/searchApi';
 
 export const Home: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
-  const [stats, setStats] = useState<SystemStats | null>(null);
-  const [recentSearches, setRecentSearches] = useState<Array<{query: string, type: string, timestamp: Date}>>([]);
+  const stats = useSystemStore(state => state.stats);
   
   const searchHistory = useSearchStore(state => state.searchHistory);
   const setSearchResults = useSearchStore(state => state.setSearchResults);
   const setLoading = useSearchStore(state => state.setLoading);
   const setError = useSearchStore(state => state.setError);
   const addToHistory = useSearchStore(state => state.addToHistory);
-  const language = useUIStore(state => state.language);
   const addNotification = useUIStore(state => state.addNotification);
-
-  // Load system stats
-  // useEffect(() => {
-  //   const loadStats = async () => {
-  //     try {
-  //       const systemStats = await getSystemStats();
-  //       setStats(systemStats);
-  //     } catch (error) {
-  //       console.error('Failed to load system stats:', error);
-  //     }
-  //   };
-
-  //   loadStats();
-  // }, []);
 
   // Handle search
   const handleSearch = async (searchQuery: SearchQuery) => {

@@ -1,4 +1,4 @@
 // Call backend upload API
-export async function uploadVideo(file: File) {
-  // ...implement fetch to /ingest/upload
+export async function uploadVideo(_file: File) {
+  throw new Error('Video ingestion is unavailable in this offline build.');
 }
