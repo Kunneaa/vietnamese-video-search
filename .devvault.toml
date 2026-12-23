@@ -10,3 +10,6 @@ gate = [
   "uv run --no-project -p3.12 --with pytest-cov python -m pytest tests -q --cov=shared --cov-fail-under=80",
   "npm --prefix frontend run build"
 ]
+
+[toolkit]
+custom = { ".github/workflows/ci.yml" = "package.json nằm trong frontend/ và gate có lệnh Python chạy qua uv nên thêm setup-uv, node-version 24, cache-dependency-path, npm --prefix frontend ci và audit; bước gate, golden giữ nguyên ci-web.template.yml (vietnamese-video-search ADR-0001)" }

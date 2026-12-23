@@ -1,0 +1,51 @@
+# Theo ci-web.template.yml của Toolkit, chỉnh cho repo có npm trong frontend/ và lệnh Python chạy qua uv.
+# Chạy đúng `gate` trong .devvault.toml; golden khi `[golden] ci = true`; npm audit chỉ ở CI. Không chứa secret.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: astral-sh/setup-uv@v6
+      - run: npm --prefix frontend ci --ignore-scripts
+      - name: gate (.devvault.toml)
+        run: |
+          python3 - <<'PY'
+          import pathlib, subprocess, sys, tomllib
+          cfg = pathlib.Path(".devvault.toml")
+          gate = tomllib.loads(cfg.read_text())["gate"] if cfg.exists() else [
+              "npm run lint --if-present", "npm test --if-present", "npm run build --if-present"]
+          for cmd in gate:
+              print(f"::group::{cmd}", flush=True)
+              rc = subprocess.run(cmd, shell=True).returncode
+              print("::endgroup::", flush=True)
+              if rc:
+                  print(f"::error::gate trượt: {cmd}")
+                  sys.exit(rc)
+          PY
+      - name: golden (.devvault.toml [golden] ci = true)
+        run: |
+          python3 - <<'PY'
+          import pathlib, subprocess, sys, tomllib
+          cfg = pathlib.Path(".devvault.toml")
+          g = tomllib.loads(cfg.read_text()).get("golden") if cfg.exists() else None
+          if not (isinstance(g, dict) and g.get("ci") is True):
+              print("golden: bỏ qua (chưa đặt [golden] ci = true)"); sys.exit(0)
+          for cmd in g.get("run") or []:
+              rc = subprocess.run(cmd, shell=True).returncode
+              if rc:
+                  print(f"::error::golden lệch: {cmd}"); sys.exit(rc)
+          PY
+      # Audit thư viện CHỈ trong CI (cần mạng): lỗ hổng mức high trở lên trong dependency chạy thật.
+      - name: audit (npm)
+        run: npm --prefix frontend audit --omit=dev --audit-level=high
