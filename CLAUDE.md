@@ -35,7 +35,7 @@ python3 -m shared.search_subtitles "Hội An" < captions.jsonl
 - Chuẩn hoá tiếng Việt phải giữ dấu (`shared/utils/vn_text.py`); mốc thời gian phụ đề đổi qua `shared/utils/timecode.py`.
 - `shared/` không import backend hay frontend; frontend chỉ gọi backend qua HTTP.
 - Nạp video đang tắt trong `backend/app/main.py`; chưa bật lại được vì thiếu `app/db/database.py`, `app/db/repository.py`, `app/models/embedding_model.py`.
-- Có `OPENAI_API_KEY` thì `llm_service.py` gọi OpenAI, tức gửi câu hỏi và ngữ cảnh ra ngoài; không có khoá thì dùng luật dự phòng.
+- Có `OPENAI_API_KEY` thì `llm_service.py` gọi OpenAI, tức gửi câu hỏi và ngữ cảnh ra ngoài; không có khoá thì tách câu hỏi theo luật dự phòng, còn hỏi đáp trên khung hình trả lỗi 500.
 
 ## Khi viết code
 1. Xác định code thuộc thư mục nào ở trên; không tạo thư mục cấp cao mới khi chưa hỏi.
