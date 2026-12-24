@@ -1,0 +1,60 @@
+mốc '00:00' = 0.0
+mốc '3:04.5' = 184.5
+mốc '00:59.999' = 59.999
+mốc '00:01,020' = 1.02
+mốc '59:59,9' = 3599.9
+mốc '1:02:03.004' = 3723.004
+mốc '00:00:07,25' = 7.25
+mốc '123456:00:01' = 444441601.0
+mốc ' 01:30\n' = 90.0
+mốc '' = không hợp lệ
+mốc '7' = không hợp lệ
+mốc '00:60' = không hợp lệ
+mốc '60:00' = không hợp lệ
+mốc '1:60:00' = không hợp lệ
+mốc '02:02.0001' = không hợp lệ
+mốc '00:01;5' = không hợp lệ
+mốc '-1:00' = không hợp lệ
+mốc '1234567:00:00' = không hợp lệ
+chuẩn hoá 'ĐÀ NẴNG' (7 ký tự) = 'đà nẵng' (7 ký tự)
+chuẩn hoá 'ĐÀ NẴNG' (10 ký tự) = 'đà nẵng' (7 ký tự)
+chuẩn hoá 'Đà\t Nẵng\n' (9 ký tự) = 'đà nẵng' (7 ký tự)
+chuẩn hoá 'MÁ, mà, ma' (10 ký tự) = 'má, mà, ma' (10 ký tự)
+chuẩn hoá 'Straße' (6 ký tự) = 'strasse' (7 ký tự)
+chuẩn hoá 'Tập １' (5 ký tự) = 'tập １' (5 ký tự)
+chuẩn hoá '  ' (2 ký tự) = '' (0 ký tự)
+cả luồng, tìm 'Hà Nội' (6 ký tự):
+{"start": 1.02, "end": 3.0, "text": "Chào mừng bạn đến Hà Nội"}
+{"start": 3.0, "end": 5.5, "text": "HÀ NỘI mùa thu"}
+{"start": 8.0, "end": 11.0, "text": "Rời Hà Nội vào Đà Nẵng"}
+cả luồng, tìm 'hà  nội' (7 ký tự):
+{"start": 1.02, "end": 3.0, "text": "Chào mừng bạn đến Hà Nội"}
+{"start": 3.0, "end": 5.5, "text": "HÀ NỘI mùa thu"}
+{"start": 8.0, "end": 11.0, "text": "Rời Hà Nội vào Đà Nẵng"}
+cả luồng, tìm 'ha noi' (6 ký tự):
+{"start": 5.5, "end": 8.0, "text": "ha noi khong dau"}
+cả luồng, tìm 'đà nẵng' (10 ký tự):
+{"start": 8.0, "end": 11.0, "text": "Rời Hà Nội vào Đà Nẵng"}
+{"start": 3600.0, "end": 3602.5, "text": "Cầu Rồng,  Đà   Nẵng"}
+cả luồng, tìm 'Nẵng' (4 ký tự):
+{"start": 8.0, "end": 11.0, "text": "Rời Hà Nội vào Đà Nẵng"}
+{"start": 3600.0, "end": 3602.5, "text": "Cầu Rồng,  Đà   Nẵng"}
+cả luồng, tìm 'cổ hội' (6 ký tự):
+{"start": 3602.5, "end": 3604.0, "text": "Phố cổ Hội An"}
+cả luồng, tìm 'Huế' (3 ký tự):
+cả luồng, tìm '   ' (3 ký tự):
+lỗi: A nonempty query is required
+luồng hỏng ở dòng 3, tìm 'Hà Nội' (6 ký tự):
+{"start": 1.02, "end": 3.0, "text": "Chào mừng bạn đến Hà Nội"}
+{"start": 3.0, "end": 5.5, "text": "HÀ NỘI mùa thu"}
+lỗi: Invalid cue on line 3
+dòng 2 không phải JSON, tìm 'mùa thu' (7 ký tự):
+lỗi: Invalid cue on line 2
+dòng 2 thiếu trường, tìm 'mùa thu' (7 ký tự):
+lỗi: Invalid cue on line 2
+dòng 2 sai kiểu, tìm 'mùa thu' (7 ký tự):
+lỗi: Invalid cue on line 2
+dòng 2 sai mốc thời gian, tìm 'mùa thu' (7 ký tự):
+lỗi: Expected [HH:]MM:SS with optional milliseconds
+dòng 2 kết thúc khi chưa bắt đầu, tìm 'mùa thu' (7 ký tự):
+lỗi: A cue must end after it starts

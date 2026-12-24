@@ -13,3 +13,8 @@ gate = [
 
 [toolkit]
 custom = { ".github/workflows/ci.yml" = "package.json nằm trong frontend/ và gate có lệnh Python chạy qua uv nên thêm setup-uv, node-version 24, cache-dependency-path, npm --prefix frontend ci và audit; audit chỉ cảnh báo vì bản đang khoá còn lỗ hổng mức high; thêm permissions: contents: read; bước gate, golden giữ nguyên ci-web.template.yml (vietnamese-video-search ADR-0001)" }
+
+# Mốc kết quả lọc phụ đề của `shared` trên luồng câu cố định, không cần chỉ mục, mô hình hay mạng.
+[golden]
+run = ["uv run --no-project -p3.12 python tests/golden/golden.py | diff tests/golden/golden.txt -"]
+ci = true
